@@ -2,17 +2,17 @@ const express = require('express');
 const app = express();
 const mysql = require('mysql');
 const cors = require('cors');
-
+// Configura Express para usar CORS y JSON en las solicitudes HTTP (MIDDLEWARES)
 app.use(cors());
 app.use(express.json());
-
+// Configura la conexión a la base de datos MySQL
 const db = mysql.createConnection({
     host: 'localhost',
     user:  'root',
     password: '901019Fn.',
     database: 'ecommerce'
 });
-
+//------------------- CRUD COMPRADORES -------------------
 // Metodo post para registrar un comprador.  Este endpoint permite registrar un nuevo comprador en la base de datos
 app.post('/registrar', (req, res) => {
     const nombres = req.body.nombre;
@@ -96,8 +96,7 @@ app.delete('/eliminar/:id', (req, res) => {
     );
 });
 
-// ------------------- CRUD PRODUCTOS -------------------
-
+/* ------------------- CRUD PRODUCTOS -------------------
 // Crear producto (POST)
 app.post('/productos', (req, res) => {
     const { referencia, nombre, valor } = req.body;
@@ -156,8 +155,8 @@ app.delete('/productos/:id', (req, res) => {
         res.send({ mensaje: 'Producto ELIMINADO exitosamente' });
     });
 });
-
+*/
 
 app.listen(3001, () => {
-    console.log('Servidor corriendo en el puerto 3001');
+    console.log('Servidor corriendo en el puerto 3001...');
 });
