@@ -10,7 +10,7 @@
   "description": "",
   "repository": {
     "type": "git",
-    "url": "https://github.com/developersmasters1/ProyectoLUMA.git"
+    "url": "https://github.com/developersmasters1/GestComprad-React.git"
   },
   "dependencies": {
     "cors": "^2.8.5",
